@@ -22,9 +22,9 @@ until a review finds nothing. On a real repository, two things went wrong.
   breaks, one for the rest. Two runs on the same diff find different things, and
   their union finds more.
 - **A fresh agent checks each finding.** It needs a concrete case that goes wrong, or
-  it is dropped. The agent tags each finding that holds. Important: a wrong behaviour
-  or a false statement. Nit: style. Pre-existing: there before the change, so it goes
-  to an issue.
+  it is dropped. The agent tags each finding that holds. Important: what the
+  repository's `REVIEW.md` calls so. Nit: any lesser fault. Pre-existing: there before
+  the change, so it goes to an issue.
 - **Another fresh agent reads what the runs miss**, without their findings: the texts
   against the code, the tools and the CI, and the change against its issue.
 - **The reviews stop** at the first full review with nothing Important, once its nits

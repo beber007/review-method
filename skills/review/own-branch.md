@@ -95,8 +95,9 @@ not bring.
 
 This agent is not optional, even when a finding looks already checked or plain from
 the code: you wrote the fixes, so your own reading of them is not a check. Tag each
-finding as `runs.md` says. A false statement that a fix adds to a text is Important,
-as in a full review: it does not become a Nit because it is short or easy to fix.
+finding as `runs.md` says. A false statement that a fix adds to a text takes the tag it
+would have in a full review: it does not become a Nit because it is short or easy to
+fix.
 
 - If it finds something Important: fix it (step 4). Then run a full review (step 2),
   except for documentation alone: it stops once the fix is made, with no other review.

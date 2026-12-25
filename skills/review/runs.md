@@ -80,8 +80,9 @@ them nothing else: not your view of the change, nor of the findings.
 Each agent gives, for each fault, a concrete case: what is given, what comes out
 wrong. It tags it, as the section "What Important means here" of `REVIEW.md` says:
 
-- **Important**: a wrong behaviour, or a false statement;
-- **Nit**: style, wording, an unclear referent;
+- **Important**: what that section calls Important, and nothing else;
+- **Nit**: any lesser fault, such as style, wording, an unclear referent, or a false
+  statement that the section does not call Important;
 - **Pre-existing**: not brought by the whole change.
 
 Once every agent is done, drop what "Do not report" covers. Keep no more Nits in all
