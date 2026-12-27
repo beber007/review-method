@@ -17,8 +17,9 @@ file next to this one, filled from the repository's history: its reverts, its fi
 its issues. Do not invent its failure cases: ask the user for those you cannot find.
 Until it exists, every change that is not documentation alone takes the Deep tier.
 
-If `REVIEW.md` lacks a section of the template, for instance one written for an
-earlier version of this plugin, say which ones, and offer to add them.
+If `REVIEW.md` lacks a section of the template that is not marked optional, for
+instance one written for an earlier version of this plugin, say which ones, and offer
+to add them.
 
 Run the commands of the section "Checks before the reviews", and show their output. If
 one fails, fix it, or tell the user, before any review starts.
@@ -63,10 +64,10 @@ full review.
 Commit everything first, the change and each fix, and leave nothing uncommitted. A run
 reviews the range of commits it is given, but it reads the files as they are on disk.
 
-Start the runs of `/code-review` and of the profiles as `runs.md` says: three runs of
-`/code-review` for Deep, one for Standard and for documentation alone, and one run for
-each profile, except for documentation alone. Then check their findings as `runs.md`
-says.
+Start the runs of `/code-review`, of the profiles and of the other reviewers as
+`runs.md` says: three runs of `/code-review` for Deep, one for Standard and for
+documentation alone, and one run for each profile and each other reviewer, except for
+documentation alone. Then check their findings as `runs.md` says.
 
 ## 4. Fix
 

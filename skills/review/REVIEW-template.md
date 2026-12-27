@@ -1,6 +1,6 @@
 # Review instructions
 
-The first four sections are for each review. The last five are for the plugin
+The first four sections are for each review. The others are for the plugin
 [`review-method`](https://github.com/beber007/review-method).
 
 <!-- One page at most. Each line here should come from a real fault of this
@@ -73,6 +73,17 @@ starts: tests, build, lint. -->
 whose reviews a run should follow: what they check, each point from a review they
 gave, with its issue. A file that names people or quotes internal reviews can stay
 outside the repository: give its absolute path. Delete the section if there is none. -->
+
+-
+
+## Other reviewers
+
+<!-- For the plugin review-method. Optional. One command for each reviewer that is not
+Claude, with a short name: `name`: `command`. The command gets the commits to review
+where it holds RANGE, such as origin/main...HEAD, and prints its findings. It may send
+the code to another company: list it only if that is allowed here, and if it refuses by
+itself what it may not send, such as the commits of another author. The plugin does not
+check that. Delete the section if there is none. -->
 
 -
 
