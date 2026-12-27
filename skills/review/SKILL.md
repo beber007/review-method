@@ -1,6 +1,6 @@
 ---
 name: review
-description: Run the reviews of a pull request or a branch before its merge, or before its push, until a clear point where they stop. Each review is a run of the built-in /code-review, more than one where the risk calls for it, plus one run for each reviewer profile that REVIEW.md lists; each finding is checked, tagged Important, Nit or Pre-existing, and fixed or sent to an issue. The depth follows the risk set in the repository's REVIEW.md. Use when the user asks to run the reviews before a merge or a push, to review someone else's pull request without changing it, or to write a REVIEW.md.
+description: Run the reviews of a pull request or a branch before its merge, or before its push, until a clear point where they stop. Each review is a run of the built-in /code-review, more than one where the risk calls for it, plus one run for each reviewer profile that REVIEW.md lists, and for a change of the user, each other reviewer it lists; each finding is checked, tagged Important, Nit or Pre-existing, and fixed or sent to an issue. The depth follows the risk set in the repository's REVIEW.md. Use when the user asks to run the reviews before a merge or a push, to review someone else's pull request without changing it, or to write a REVIEW.md.
 ---
 
 # Reviews before a merge or a push

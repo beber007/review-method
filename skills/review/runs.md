@@ -57,6 +57,29 @@ line, and a concrete case: what is given, what comes out wrong." \
 Start these runs with the others, each with its own output file. Their findings go to
 the check below with the others: a profile does not make a finding hold.
 
+## A run of another reviewer
+
+The section "Other reviewers" of `REVIEW.md` may list commands that have the change
+reviewed by something else than Claude, such as a model of another maker: it may see
+what Claude misses. Each command prints its findings.
+
+Each full review of the user's own branch runs each command once, whatever the tier,
+except for documentation alone. Run it from the root of the repository, with `RANGE`
+replaced by the range of the full review, at the same time as the other runs. Give it
+nothing else.
+
+Such a command may send the code to another company, and may cost money. So run only
+the commands that `REVIEW.md` lists, as they are written, and never on a change that
+you know to be someone else's. The command itself refuses what it may not send, such
+as the commits of another author. Do not work around a refusal.
+
+Run it in the background, as a run of `/code-review`, with its output and its errors
+(`> OUT 2>&1`) in a file outside the repository. Its findings go to the check below
+with the others, those printed before it was cut short too. If a command fails, is cut
+short or says that it may not run, its review is not complete, even with no finding:
+tell the user, and go on with the other runs. The full review still counts without it.
+Stop one that still runs after 30 minutes: it was cut short. It does not replace a run
+of `/code-review`.
 
 ## Check the findings, and read what the runs miss
 
@@ -107,13 +130,15 @@ separated by tabs:
 - `date`, `branch`, `commit` (the commit that was reviewed);
 - `review`: `texts`, `full-1`, `full-2` and so on, `fixes`, or `review-only`;
 - `tag`: `Important`, `Nit`, `Pre-existing`, `Dropped` (shown wrong, without a
-  concrete case, or a Nit beyond "Cap the nits"), or `None`: one line with this tag
-  when the check kept and dropped nothing, so that each review has a line;
+  concrete case, or a Nit beyond "Cap the nits"), `None`: one line with this tag
+  when the check kept and dropped nothing, so that each review has a line, or
+  `Failed`: one line for each run of another reviewer that was not complete, with the
+  reason in `summary`;
 - `found_by`: every run or agent that reported it, separated by commas:
   `code-review-1` to `code-review-3`, `profile-<file name without .md>`,
-  `missed-agent` (the second agent above), `check-agent` (the third agent above),
-  `fixes-agent` (the agent of a review of fixes), `texts-agent` (the pass on the
-  texts);
+  `other-<name>` (the name in "Other reviewers"), `missed-agent` (the second agent
+  above), `check-agent` (the third agent above), `fixes-agent` (the agent of a review
+  of fixes), `texts-agent` (the pass on the texts);
 - `summary`: the fault in a few words, with no tab.
 
 In a review only too, the log is written: it is outside the repository and the pull
@@ -123,6 +148,7 @@ When the user asks, or at the end of the tenth review in the log and of each ten
 after it (a review is one value of `branch`, `commit` and `review`), say for each run
 or agent how many findings it reported that were kept (`Important`, `Nit` or
 `Pre-existing`), and how many of them no other run reported. Count the runs
-`code-review-1` to `code-review-3` together: they are the same review, run three
-times. A run that never finds a kept finding alone is a candidate to remove: tell the
-user, and do not remove it yourself.
+`code-review-1` to `code-review-3` together: they are the same review, run three times.
+For another reviewer, say how many of its runs are `Failed` too. A run that never finds
+a kept finding alone is a candidate to remove: tell the user, and do not remove it
+yourself. A `Failed` run does not count for that: it had no full chance to find one.

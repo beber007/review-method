@@ -21,7 +21,8 @@ there is no fix and no new round: one pass only.
 3. Run the checks of "Checks before the reviews" that only read, such as a lint. A
    failure is a finding, not something to fix.
 4. Start, at once, as `runs.md` says: one run of `/code-review`, whatever the tier,
-   unless the user asks for more, and one run for each reviewer profile. `TARGET` is
+   unless the user asks for more, and one run for each reviewer profile. Run none of
+   the "Other reviewers": they may send the author's code to another company. `TARGET` is
    the range of the pull request, from its merge base with its target branch. Give the
    runs no command of `TOOLS` that builds, unless the user asks.
 5. Check the findings and read what the runs miss, as `runs.md` says, with the text of

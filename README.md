@@ -27,6 +27,11 @@ until a review finds nothing. On a real repository, two things went wrong.
   the change, so it goes to an issue.
 - **Another fresh agent reads what the runs miss**, without their findings: the texts
   against the code, the tools and the CI, and the change against its issue.
+- **Another model can read too.** `REVIEW.md` may list commands that have the change
+  reviewed by something else than Claude. Their findings are checked like the others.
+  Such a command may send the code to another company: it must refuse by itself the
+  commits of another author. It never runs in a review only, nor for documentation
+  alone.
 - **The reviews stop** at the first full review with nothing Important, once its nits
   are fixed and a run on those fixes has read them. After three full reviews in a row
   with something Important, the agent stops and asks the user whether the approach is
